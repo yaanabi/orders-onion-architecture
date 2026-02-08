@@ -1,0 +1,30 @@
+[project]
+name = "orders-service"
+version = "0.1.0"
+description = "FastAPI testovoe"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+  "fastapi==0.115.8",
+  "uvicorn[standard]==0.30.6",
+  "SQLAlchemy==2.0.32",
+  "asyncpg==0.29.0",
+  "alembic==1.13.2",
+  "pydantic[email]==2.8.2",
+  "pydantic-settings==2.4.0",
+  "python-jose[cryptography]==3.3.0",
+  "argon2-cffi==23.1.0",
+  "python-multipart==0.0.9",
+  "redis==5.0.8",
+  "fastapi-limiter==0.1.6",
+  "aio-pika==9.4.3",
+  "celery==5.4.0",
+]
+
+[tool.uv]
+managed = true
+
+[tool.ruff.format]
+quote-style = "single"
+

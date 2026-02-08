@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class TokenAllowlist(Protocol):
+    """Контракт allowlist для refresh jti."""
+
+    async def allow(self, jti: str, user_id: int, ttl_seconds: int) -> None: ...
+    async def get_user_id(self, jti: str) -> int | None: ...
+    async def revoke(self, jti: str) -> None: ...
