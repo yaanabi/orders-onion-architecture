@@ -33,14 +33,22 @@ make logs
 ```bash
 docker compose -f docker-compose.yml build --no-cache
 docker compose -f docker-compose.yml up -d --remove-orphans
-docker compose -f docker-compose.yml logs --tail=100 -f app
+docker compose -f docker-compose.yml logs --tail=100 -f
+```
+3. Swagger UI: `http://localhost:8000/docs`
+Чтобы посмотреть что celery обработала таску: 
+```bash
+docker compose -f docker-compose.yml logs --tail=100 -f celery
+```
+```bash
+make logs name=celery
 ```
 
-3. Swagger UI: `http://localhost:8000/docs`
 ## Все make команды
 ```bash
 make help
 ```
+
 
 ## Бизнес-правила статусов
 - `PENDING -> PAID или CANCELED`
