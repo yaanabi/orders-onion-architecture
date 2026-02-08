@@ -1,3 +1,5 @@
+# Читает message из RabbitMQ и запускает фоновые задачи Celery
+
 import asyncio
 import json
 from aio_pika import connect_robust, IncomingMessage

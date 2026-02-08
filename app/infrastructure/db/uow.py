@@ -12,6 +12,8 @@ from app.infrastructure.db.session import AsyncSessionLocal
 
 
 class SQLAlchemyUnitOfWork:
+    """Связывает репозитории с SQLAlchemy-сессией, чтобы все репо работали с одной сессией"""
+
     def __init__(
         self, session_factory: async_sessionmaker[AsyncSession | Any], read_only=False
     ) -> None:
@@ -34,9 +36,11 @@ class SQLAlchemyUnitOfWork:
         try:
             if exc_type is None:
                 if not self.read_only:
+                    # В write-режиме фиксируем изменения
                     try:
                         await self.session.commit()
                     except Exception:
+                        # Откатываем частично записанные изменения перед пробросом ошибки.
                         await self.session.rollback()
                         raise
             else:

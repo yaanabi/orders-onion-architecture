@@ -9,13 +9,3 @@ AsyncSessionLocal = async_sessionmaker(
     class_=AsyncSession,
     expire_on_commit=False,
 )
-
-# UnitOfWork управляет созданием и закрытием сессий такчто getdb не нужен
-# Хотя UoW юзается там где даже не надо ничего коммитить ну ладно
-# async def get_db() -> AsyncGenerator[AsyncSession, None]:
-#     async with AsyncSessionLocal() as session:
-#         try:
-#             yield session
-#         except Exception:
-#             await session.rollback()
-#             raise

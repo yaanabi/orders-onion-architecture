@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 class OutboxDispatcher:
+    """Публикует pending записи outbox в event-bus"""
+
     def __init__(
         self, uow_factory: UnitOfWorkFactory, publisher: EventBusPublisher
     ) -> None:
@@ -37,6 +39,7 @@ class OutboxDispatcher:
                     logger.exception(
                         f'Failed to publish outbox record {record.id}, error: {str(exc)}'
                     )
+                    # Сохраняю запись для повторной отправки с ограничением по ретраям.
                     await uow.outbox.mark_failed(record, str(exc))
             return len(records)
 

@@ -18,6 +18,7 @@ from app.infrastructure.token_allowlist import RedisTokenAllowlist
 from app.application.services import AuthService
 from app.application.services import OrderService
 from app.application.use_cases import AuthUseCase, OrdersUseCase
+# Это composition root, связывает use-case с инфраструктурными адаптерами через Depends.
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='/token/')
 password_hasher = Argon2PasswordHasher()
